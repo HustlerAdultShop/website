@@ -1,0 +1,71 @@
+<html lang=en-US>
+<head>
+<meta charset="UTF-8>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products for men</title>
+</head>
+<body>
+<div class="basket">
+    <h3>Your Basket</h3>
+    <ul id="basketItems"></ul>
+<!-- Price display -->
+<p></p>
+</div>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Basket Total</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .product { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    button { padding: 5px 10px; }
+    #basket { margin-top: 20px; border-top: 2px solid #ccc; padding-top: 10px; }
+    .total { font-weight: bold; font-size: 1.2em; }
+</style>
+</head>
+<body>
+
+<h2>Products</h2>
+<div class="product">
+    <span>Male Masturbator</span>
+    <span>R750</span>
+    <button onclick="addToBasket(750)">Add</button>
+</div>
+<div class="product">
+    <span>whips</span>
+    <span>R150</span>
+    <button onclick="addToBasket(150)">Add</button>
+</div>
+<div class="product">
+    <span>cocke rings</span>
+    <span>R60</span>
+    <button onclick="addToBasket(60)">Add</button>
+</div>
+
+<div id="basket">
+    <h3>Basket</h3>
+    <p class="total">Total: R<span id="totalPrice">0</span></p>
+</div>
+
+<script>
+    let total = 0;
+
+    // Function to add item price to total
+    function addToBasket(price) {
+        if (typeof price !== "number" || price < 0) {
+            alert("Invalid price value.");
+            return;
+        }
+        total += price;
+        document.getElementById("totalPrice").textContent = total.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
